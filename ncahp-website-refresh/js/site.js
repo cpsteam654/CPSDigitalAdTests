@@ -184,3 +184,18 @@
     if (el) setTimeout(() => scrollToEl(el), 350);
   }
 }
+
+/* ---------- Share: copy link ---------- */
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+  const url = btn.getAttribute('data-copy') || location.href;
+  try { await navigator.clipboard.writeText(url); }
+  catch (e) { const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); }
+  const lab = btn.querySelector('.lab'); const was = lab.textContent; lab.textContent = 'Copied'; setTimeout(() => { lab.textContent = was; }, 1800);
+}));
+/* One video at a time on the videos page */
+document.querySelectorAll('.player video').forEach(v => v.addEventListener('play', () => {
+  document.querySelectorAll('.player video').forEach(o => { if (o !== v) o.pause(); });
+}));
+/* Home hero video: pause when Reduce Motion is on */
+const heroVid = document.querySelector('.hero-video');
+if (heroVid && document.documentElement.classList.contains('reduced')) heroVid.pause();
